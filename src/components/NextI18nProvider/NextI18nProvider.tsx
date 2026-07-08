@@ -4,9 +4,9 @@ import LanguageDetector from "i18next-browser-languagedetector";
 import Backend from "i18next-http-backend";
 import { I18nProvider } from "next-i18next/client";
 import type { ReactNode } from "react";
+import { env } from "@/env";
 import { currency, datetime, fileSize, number } from "@/i18n/formatters";
 import { defaultLanguage, supportedLanguageKeys } from "@/i18n/languages";
-import { getEnvVar } from "@/utils/env/env";
 
 const formattersPlugin = {
     type: "3rdParty" as const,
@@ -26,12 +26,12 @@ export function NextI18nProvider({
     children: ReactNode;
     language: string;
 }) {
-    const loadPath = getEnvVar("NEXT_PUBLIC_TRANSLATION_CDN");
+    const loadPath = env.NEXT_PUBLIC_TRANSLATION_CDN;
 
     return (
         <I18nProvider
             language={language}
-            defaultNS="common/utils"
+            defaultNS="common/settings"
             // biome-ignore lint/suspicious/noExplicitAny: supportedLngs type cast
             supportedLngs={supportedLanguageKeys as any}
             fallbackLng={defaultLanguage}

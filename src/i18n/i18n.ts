@@ -2,11 +2,9 @@ import i18n from "i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 import Backend from "i18next-http-backend";
 import { initReactI18next } from "react-i18next";
-import { getEnvVar } from "@/utils/env/env";
+import { env } from "@/env";
 import { currency, datetime, fileSize, number } from "./formatters";
 import { defaultLanguage, supportedLanguageKeys } from "./languages";
-
-const loadPath = getEnvVar("NEXT_PUBLIC_TRANSLATION_CDN");
 
 i18n.use(Backend)
     .use(LanguageDetector)
@@ -18,7 +16,7 @@ i18n.use(Backend)
         defaultNS: "common/utils",
         fallbackNS: "common/utils",
         backend: {
-            loadPath: loadPath,
+            loadPath: env.NEXT_PUBLIC_TRANSLATION_CDN,
             crossDomain: true,
         },
         debug: process.env.NODE_ENV === "development",

@@ -7,8 +7,9 @@
         "dev": "npm run sync-translation && next dev --experimental-https",
         "build": "npm run sync-translation && next build",
         "start": "next start",
-        "lint": "biome check",
-        "format": "biome format --write"
+        "lint": "biome check .",
+        "lint:fix": "biome check --write .",
+        "format": "biome format --write ."
     },
     "dependencies": {
         "@adgytec/adgytec-web-ui-components": "^2.1.9",
