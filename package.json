@@ -4,7 +4,7 @@
     "private": true,
     "scripts": {
         "sync-translation": "tsx scripts/sync-i18n.ts",
-        "dev": "npm run sync-translation && next dev",
+        "dev": "npm run sync-translation && next dev --experimental-https",
         "build": "npm run sync-translation && next build",
         "start": "next start",
         "lint": "biome check",
