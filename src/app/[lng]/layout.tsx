@@ -7,9 +7,7 @@ import "@/styles/core/core.css";
 import "@/styles/main.css";
 
 export const metadata: Metadata = {
-    title: "Next.js App",
-    description:
-        "Next.js template configured with React Aria and Material 3 design tokens",
+    title: "Adgytec",
 };
 
 export default async function RootLayout({
