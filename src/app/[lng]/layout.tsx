@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import "../../styles/fonts.css";
-import "../../styles/core/theme/base/base.css";
-import "../../styles/core/core.css";
-import "../../styles/main.css";
 import { ApplicationProvider } from "../../components/ApplicationProvider";
 import { NextI18nProvider } from "../../components/NextI18nProvider";
+
+import "@/styles/core/theme/base/base.css";
+import "@/styles/core/core.css";
+import "@/styles/main.css";
 
 export const metadata: Metadata = {
     title: "Next.js App",
