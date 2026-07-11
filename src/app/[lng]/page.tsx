@@ -7,7 +7,7 @@ export default function Home() {
     return (
         <>
             Index
-            <LinkButton to="/home" color="elevated">
+            <LinkButton href="/home" color="elevated">
                 home
             </LinkButton>
             <Settings />

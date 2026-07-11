@@ -9,7 +9,7 @@ const i18nConfig = {
     supportedLngs: supportedLanguageKeys as unknown as string[],
     fallbackLng: defaultLanguage,
     localeInPath: true,
-    defaultNS: "common/utils",
+    defaultNS: "common/settings",
 };
 
 export default createProxy(i18nConfig);
