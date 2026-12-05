@@ -19,6 +19,13 @@ const formattersPlugin = {
     },
 };
 
+/**
+ * Client-side `next-i18next` provider configured with HTTP CDN translation loading,
+ * browser language detection, and custom `i18next` formatters.
+ *
+ * @param props.children - Descendant components consuming client translations.
+ * @param props.language - Active route locale resolved from the `[lng]` segment.
+ */
 export function NextI18nProvider({
     children,
     language,

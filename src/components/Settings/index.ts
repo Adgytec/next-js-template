@@ -1,2 +1,3 @@
+export * from "./Language";
 export * from "./Settings";
-export * from "./ThemeSelector";
+export * from "./Theme";

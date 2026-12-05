@@ -1,116 +1,76 @@
 "use client";
 
 import {
-    Divider,
-    IconButton,
-    Menu,
-    MenuItem,
-    MenuPopover,
-    MenuTrigger,
-    SubmenuPopover,
+    ModalOverlay,
+    SideSheet,
+    SideSheetModal,
+    Tab,
+    TabList,
+    TabPanel,
+    TabPanels,
+    Tabs,
 } from "@adgytec/adgytec-web-ui-components";
-import { Languages, Palette, SettingsIcon } from "lucide-react";
-import { usePathname, useRouter } from "next/navigation";
-import { SubmenuTrigger } from "react-aria-components";
-import { useBoolean } from "usehooks-ts";
+import { Languages, SwatchBook } from "lucide-react";
+import { useMemo } from "react";
+import { DialogTrigger } from "react-aria-components";
 import { useTSettings } from "@/hooks/translations";
-import {
-    isValidLanguageKey,
-    type SupportedLanguage,
-    supportedLanguages,
-} from "@/i18n/languages";
-import { ThemeSelector } from "../ThemeSelector/ThemeSelector";
+import { Language } from "../Language";
+import { Theme } from "../Theme";
+import type { SettingsProps } from "./types";
 
-export const Settings = () => {
-    const { t, i18n } = useTSettings();
-    const router = useRouter();
-    const pathname = usePathname();
-    const {
-        value: isThemeSelectorOpen,
-        setTrue: openThemeSelector,
-        toggle: onThemeSelectorChange,
-    } = useBoolean();
+/**
+ * Settings side sheet dialog containing tabbed theme and language controls.
+ *
+ * @param props.children - Trigger element wrapped by React Aria `DialogTrigger`.
+ */
+export const Settings: React.FC<SettingsProps> = ({ children }) => {
+    const { t: tSettings } = useTSettings();
+    const ids = useMemo(() => {
+        return {
+            theme: "theme",
+            language: "language",
+        };
+    }, []);
 
     return (
-        <>
-            <MenuTrigger>
-                <IconButton
-                    icon={SettingsIcon}
-                    color="standard"
-                    tooltip={t("heading")}
-                />
+        <DialogTrigger>
+            {children}
+            <ModalOverlay isDismissable>
+                <SideSheetModal alignment="end" layout="detached">
+                    <SideSheet headline={tSettings("heading")}>
+                        <Tabs>
+                            <TabList
+                                aria-label={tSettings("heading")}
+                                style={{
+                                    scrollbarWidth: "none",
+                                }}
+                            >
+                                <Tab
+                                    id={ids.theme}
+                                    label={tSettings("theme.heading")}
+                                    icon={SwatchBook}
+                                />
 
-                <MenuPopover>
-                    <Menu>
-                        <ThemeMenuItem openThemeSelector={openThemeSelector} />
+                                <Tab
+                                    id={ids.language}
+                                    label={tSettings("language.heading")}
+                                    icon={Languages}
+                                />
+                            </TabList>
 
-                        <Divider />
+                            <TabPanels>
+                                <TabPanel id={ids.theme}>
+                                    <Theme />
+                                </TabPanel>
 
-                        <SubmenuTrigger>
-                            <LanguageMenuItem />
-
-                            <SubmenuPopover>
-                                <Menu
-                                    items={supportedLanguages}
-                                    selectionMode="single"
-                                    shouldCloseOnSelect={false}
-                                    disallowEmptySelection
-                                    selectedKeys={new Set([i18n.language])}
-                                    onSelectionChange={(keys) => {
-                                        if (keys === "all" || keys.size > 1)
-                                            return;
-
-                                        const [langKeyCandidate] = keys;
-                                        if (
-                                            isValidLanguageKey(langKeyCandidate)
-                                        ) {
-                                            const segments =
-                                                pathname.split("/");
-                                            segments[1] = langKeyCandidate;
-                                            const newPath = segments.join("/");
-                                            router.push(newPath);
-                                        }
-                                    }}
-                                >
-                                    {({ key }) => (
-                                        <SupportedLanguageMenuItem lang={key} />
-                                    )}
-                                </Menu>
-                            </SubmenuPopover>
-                        </SubmenuTrigger>
-                    </Menu>
-                </MenuPopover>
-            </MenuTrigger>
-
-            <ThemeSelector
-                isOpen={isThemeSelectorOpen}
-                onOpenChange={onThemeSelectorChange}
-            />
-        </>
+                                <TabPanel id={ids.language}>
+                                    <Language />
+                                </TabPanel>
+                            </TabPanels>
+                        </Tabs>
+                    </SideSheet>
+                </SideSheetModal>
+            </ModalOverlay>
+        </DialogTrigger>
     );
-};
-
-const ThemeMenuItem: React.FC<{ openThemeSelector: () => void }> = ({
-    openThemeSelector,
-}) => {
-    const { t } = useTSettings();
-    return (
-        <MenuItem
-            onAction={openThemeSelector}
-            leadingIcon={Palette}
-            label={t("theme.heading")}
-        />
-    );
-};
-
-const LanguageMenuItem = () => {
-    const { t } = useTSettings();
-    return <MenuItem leadingIcon={Languages} label={t("language.heading")} />;
-};
-
-const SupportedLanguageMenuItem: React.FC<{ lang: SupportedLanguage }> = ({
-    lang,
-}) => {
-    const { t } = useTSettings();
-    return <MenuItem id={lang} label={t(`language.selection.${lang}`)} />;
 };

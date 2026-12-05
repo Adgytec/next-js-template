@@ -7,6 +7,10 @@ const EnvSchema = z.object({
     NEXT_PUBLIC_TRANSLATION_TYPES: z.url(),
 });
 
+/**
+ * Validated runtime environment variables parsed from `process.env`.
+ * Throws at startup if any required public variable is missing or malformed.
+ */
 export const env = EnvSchema.parse({
     NEXT_PUBLIC_ADGYTEC_FLOW_ENDPOINT:
         process.env.NEXT_PUBLIC_ADGYTEC_FLOW_ENDPOINT,

@@ -2,14 +2,22 @@ import type { Metadata } from "next";
 import { ApplicationProvider } from "../../components/ApplicationProvider";
 import { NextI18nProvider } from "../../components/NextI18nProvider";
 
-import "@/styles/core/theme/base/base.css";
-import "@/styles/core/core.css";
+import "@adgytec/adgytec-web-ui-components/styles/core.css";
 import "@/styles/main.css";
 
+/**
+ * Default page metadata for routes under `[lng]`.
+ */
 export const metadata: Metadata = {
     title: "Adgytec",
 };
 
+/**
+ * Localized root layout wrapping `[lng]` pages with i18n and application providers.
+ *
+ * @param props.children - Nested route segments.
+ * @param props.params - Route parameters resolving to `{ lng }`.
+ */
 export default async function RootLayout({
     children,
     params,
