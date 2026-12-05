@@ -2,6 +2,7 @@
 
 import {
     COLOR_ADGYTEC_BLUE,
+    LoadingIndicator,
     SnackbarRegion,
     ThemeProvider,
     typography,
@@ -12,10 +13,12 @@ import { type ReactNode, Suspense, useEffect, useState } from "react";
 import { I18nProvider as ReactAriaI18nProvider } from "react-aria-components";
 import { defaultLanguage } from "@/i18n/languages";
 import { Devtools } from "../Devtools";
+import styles from "./applicationProvider.module.css";
 
 /**
  * Root client application provider configuring snackbars, TanStack Query,
- * Material 3 theming, body typography, React Aria locale context, and devtools.
+ * Material 3 theming, body typography, Suspense loading indicator,
+ * React Aria locale context, and devtools.
  *
  * @param props.children - Application content rendered inside the providers.
  * @param props.language - Active BCP 47 locale passed to React Aria; defaults to {@link defaultLanguage}.
@@ -37,18 +40,24 @@ export const ApplicationProvider: React.FC<{
     return (
         <SnackbarRegion>
             <QueryClientProvider client={queryClient}>
-                <Suspense fallback={null}>
-                    <ThemeProvider
-                        themeOptions={{
-                            defaultSourceColor: COLOR_ADGYTEC_BLUE,
-                        }}
+                <ThemeProvider
+                    themeOptions={{
+                        defaultSourceColor: COLOR_ADGYTEC_BLUE,
+                    }}
+                >
+                    <Suspense
+                        fallback={
+                            <div className={clsx(styles["loading-fallback"])}>
+                                <LoadingIndicator containment="contained" />
+                            </div>
+                        }
                     >
                         <ReactAriaI18nProvider locale={language}>
                             {children}
                             <Devtools />
                         </ReactAriaI18nProvider>
-                    </ThemeProvider>
-                </Suspense>
+                    </Suspense>
+                </ThemeProvider>
             </QueryClientProvider>
         </SnackbarRegion>
     );
