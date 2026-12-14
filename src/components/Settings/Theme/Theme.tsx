@@ -122,9 +122,7 @@ export const Theme = () => {
                                 key={c.value}
                                 color={c.value}
                                 aria-label={c.label}
-                            >
-                                <ColorSwatch />
-                            </ColorSwatchPickerItem>
+                            />
                         ))}
                     </ColorSwatchPicker>
 
