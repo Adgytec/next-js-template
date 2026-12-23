@@ -1,3 +1,4 @@
+import { dir } from "i18next";
 import type { Metadata } from "next";
 import { ApplicationProvider } from "../../components/ApplicationProvider";
 import { NextI18nProvider } from "../../components/NextI18nProvider";
@@ -28,7 +29,7 @@ export default async function RootLayout({
     const { lng } = await params;
 
     return (
-        <html lang={lng}>
+        <html lang={lng} dir={dir(lng)}>
             <body>
                 <NextI18nProvider language={lng}>
                     <ApplicationProvider language={lng}>

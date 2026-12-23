@@ -6,6 +6,7 @@ import "@/integrations/amplify/amplify";
 import {
     COLOR_ADGYTEC_BLUE,
     LoadingIndicator,
+    LocaleProvider,
     SnackbarRegion,
     ThemeProvider,
     typography,
@@ -22,10 +23,7 @@ import {
     useEffect,
     useState,
 } from "react";
-import {
-    I18nProvider as ReactAriaI18nProvider,
-    RouterProvider as ReactAriaRouterProvider,
-} from "react-aria-components";
+import { RouterProvider as ReactAriaRouterProvider } from "react-aria-components";
 import { defaultQualifiedLngFor, qualifiedLngFor } from "@/i18n/formatters";
 import { defaultLanguage } from "@/i18n/languages";
 import { AUTH_STATUS_QUERY_KEY } from "@/utils/auth";
@@ -84,7 +82,7 @@ function formatHref(href: LinkProps["href"]): string {
 /**
  * Root client application provider configuring snackbars, TanStack Query,
  * Material 3 theming, body typography, Amplify auth Hub listener,
- * Suspense loading indicator, React Aria locale context, and devtools.
+ * Suspense loading indicator, locale and direction, and devtools.
  *
  * @param props.children - Application content rendered inside the providers.
  * @param props.language - Active BCP 47 locale passed to React Aria; defaults to {@link defaultLanguage}.
@@ -178,10 +176,10 @@ export const ApplicationProvider: React.FC<{
                         }
                     >
                         <ReactAriaRouterProvider navigate={handleAriaNavigate}>
-                            <ReactAriaI18nProvider locale={ariaLocale}>
+                            <LocaleProvider locale={ariaLocale}>
                                 {children}
                                 <Devtools />
-                            </ReactAriaI18nProvider>
+                            </LocaleProvider>
                         </ReactAriaRouterProvider>
                     </Suspense>
                 </ThemeProvider>
