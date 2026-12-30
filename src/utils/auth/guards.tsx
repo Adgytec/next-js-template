@@ -1,28 +1,15 @@
 "use client";
 
+import { isAuthenticated } from "@adgytec/adgytec-web-kit/auth";
 import { LoadingIndicator } from "@adgytec/adgytec-web-ui-components";
 import { useQuery } from "@tanstack/react-query";
 import { useParams, useRouter } from "next/navigation";
 import { type ReactNode, useEffect } from "react";
-import { getAccessToken } from "./auth";
 
 /**
  * TanStack Query key tracking client-side Amplify authentication state.
  */
 export const AUTH_STATUS_QUERY_KEY = ["auth", "authenticated"] as const;
-
-/**
- * Checks whether the current user has an active Amplify auth session.
- *
- * @returns `true` when an access token is available; otherwise `false`.
- */
-export async function isAuthenticated(): Promise<boolean> {
-    try {
-        return Boolean(await getAccessToken());
-    } catch {
-        return false;
-    }
-}
 
 /**
  * Reactive hook reading the current Amplify authentication state via TanStack Query.

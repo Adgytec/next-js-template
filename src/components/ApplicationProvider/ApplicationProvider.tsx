@@ -1,8 +1,8 @@
 "use client";
 
-import "aws-amplify/auth/enable-oauth-listener";
 import "@/integrations/amplify/amplify";
 
+import { listenToAuth } from "@adgytec/adgytec-web-kit/auth";
 import {
     COLOR_ADGYTEC_BLUE,
     LoadingIndicator,
@@ -12,7 +12,6 @@ import {
     typography,
 } from "@adgytec/adgytec-web-ui-components";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Hub } from "aws-amplify/utils";
 import clsx from "clsx";
 import type { LinkProps } from "next/link";
 import { useRouter } from "next/navigation";
@@ -134,30 +133,17 @@ export const ApplicationProvider: React.FC<{
     }, []);
 
     useEffect(() => {
-        const stopListening = Hub.listen("auth", ({ payload }) => {
-            switch (payload.event) {
-                case "signedIn":
-                    queryClient.clear();
-                    queryClient.setQueryData(AUTH_STATUS_QUERY_KEY, true);
-                    router.refresh();
-                    break;
-                case "signedOut":
-                    queryClient.clear();
-                    queryClient.setQueryData(AUTH_STATUS_QUERY_KEY, false);
-                    router.refresh();
-                    break;
-                case "signInWithRedirect":
-                case "signInWithRedirect_failure":
-                case "tokenRefresh":
-                case "tokenRefresh_failure":
-                case "customOAuthState":
-                    break;
-            }
-        });
-
-        return () => {
-            stopListening();
+        const refresh = (authenticated: boolean) => {
+            queryClient.clear();
+            queryClient.setQueryData(AUTH_STATUS_QUERY_KEY, authenticated);
+            router.refresh();
         };
+
+        return listenToAuth({
+            onSignedIn: () => refresh(true),
+            onSignedOut: () => refresh(false),
+            onReturn: (path) => router.replace(path),
+        });
     }, [queryClient, router]);
 
     return (

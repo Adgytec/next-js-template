@@ -1,27 +1,14 @@
 "use client";
 
-import "aws-amplify/auth/enable-oauth-listener";
-import { Amplify, createConfigurationBuilder } from "aws-amplify";
+import { configureAPI, configureAuth } from "@adgytec/adgytec-web-kit/auth";
 import { env } from "@/env";
 
-const config = createConfigurationBuilder()
-    .auth({
-        Cognito: {
-            userPoolId: env.NEXT_PUBLIC_COGNITO_USER_POOL_ID,
-            userPoolClientId: env.NEXT_PUBLIC_COGNITO_USER_POOL_CLIENT_ID,
-            loginWith: {
-                oauth: {
-                    domain: env.NEXT_PUBLIC_COGNITO_DOMAIN,
-                    scopes: ["openid", "email"],
-                    redirectSignIn: [env.NEXT_PUBLIC_COGNITO_REDIRECT_SIGN_IN],
-                    redirectSignOut: [
-                        env.NEXT_PUBLIC_COGNITO_REDIRECT_SIGN_OUT,
-                    ],
-                    responseType: "code",
-                },
-            },
-        },
-    })
-    .build();
+configureAPI({ endpoint: env.NEXT_PUBLIC_ADGYTEC_FLOW_ENDPOINT });
 
-Amplify.configure(config);
+configureAuth({
+    userPoolId: env.NEXT_PUBLIC_COGNITO_USER_POOL_ID,
+    userPoolClientId: env.NEXT_PUBLIC_COGNITO_USER_POOL_CLIENT_ID,
+    domain: env.NEXT_PUBLIC_COGNITO_DOMAIN,
+    redirectSignIn: env.NEXT_PUBLIC_COGNITO_REDIRECT_SIGN_IN,
+    redirectSignOut: env.NEXT_PUBLIC_COGNITO_REDIRECT_SIGN_OUT,
+});
